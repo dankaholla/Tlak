@@ -1,0 +1,28 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f1fa;
+  color: #333;
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #65458a;
+  margin-bottom: 5px;
+}
+
+.uvod {
+  text-align: center;
+  color: #777;
+  margin-bottom: 25px;
+}
+
+section {
+  background: white;
