@@ -1,0 +1,34 @@
+  <h2>Nové meranie</h2>
+
+  <label for="datum">Dátum</label>
+  <input type="date" id="datum">
+
+  <label for="cas">Čas</label>
+  <input type="time" id="cas">
+
+  <label for="horny">SYS (mmHg) – horný tlak</label>
+  <input type="number" id="horny" min="50" max="260" placeholder="napr. 120">
+
+  <label for="dolny">DIA (mmHg) – dolný tlak</label>
+  <input type="number" id="dolny" min="30" max="160" placeholder="napr. 80">
+
+  <label for="pulz">PULZ (/min)</label>
+  <input type="number" id="pulz" min="25" max="250" placeholder="napr. 70">
+
+  <label for="poznamka">Poznámka</label>
+  <textarea id="poznamka" placeholder="Ako sa cítim, okolnosti merania..."></textarea>
+
+  <button type="button" id="ulozTlacidlo" onclick="uloz()">Uložiť meranie</button>
+</section>utton>
+</section>
+
+<section id="vysledky">
+  <h2>História meraní</h2>
+</section>
+
+<section class="graf">
+  <h2>Graf krvného tlaku</h2>
+  <canvas id="grafTlaku"></canvas>
+</section>
+
+<button type="button" onclick="exportExcel()">Exportovať merania do Excelu</button>
