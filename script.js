@@ -98,7 +98,7 @@ function zobrazHistoriu() {
     return;
   }
 
-  historia.innerHTML = [...merania].map((m, i) => {
+  historia.innerHTML = [...merania].reverse().map((m, i) => {
     const index = merania.length - 1 - i;
 
     return `
