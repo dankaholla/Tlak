@@ -106,7 +106,7 @@ function zobrazHistoriu() {
         <strong>${bezpecnyText(m.datum)} | ${bezpecnyText(m.cas)}</strong>
         <p>SYS: ${bezpecnyText(m.horny)} mmHg</p>
         <p>DIA: ${bezpecnyText(m.dolny)} mmHg</p>
-        <p>Pulz: ${bezpecnyText(m.pulz)} /min</p>
+        <p>Pulz: ${bezpecnyText(m.pulz)}/min</p>
         <p>Poznámka: ${bezpecnyText(m.poznamka || "—")}</p>
         <button type="button" data-uprav="${index}">Upraviť</button>
         <button type="button" data-vymaz="${index}">Vymazať</button>
