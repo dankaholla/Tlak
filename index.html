@@ -1,34 +1,53 @@
-  <h2>Nové meranie</h2>
 
-  <label for="datum">Dátum</label>
-  <input type="date" id="datum">
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6750a4">
+  <meta name="description" content="Denník merania krvného tlaku">
+  <title>Môj tlak</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
 
-  <label for="cas">Čas</label>
-  <input type="time" id="cas">
+  <header>
+    <h1>♥ Môj tlak</h1>
+    <p>Osobný denník merania krvného tlaku</p>
+  </header>
 
-  <label for="horny">SYS (mmHg) – horný tlak</label>
-  <input type="number" id="horny" min="50" max="260" placeholder="napr. 120">
+  <main>
+    <section class="karta">
+      <h2>Nové meranie</h2>
 
-  <label for="dolny">DIA (mmHg) – dolný tlak</label>
-  <input type="number" id="dolny" min="30" max="160" placeholder="napr. 80">
+      <label for="datum">Dátum</label>
+      <input type="date" id="datum">
 
-  <label for="pulz">PULZ (/min)</label>
-  <input type="number" id="pulz" min="25" max="250" placeholder="napr. 70">
+      <label for="cas">Čas</label>
+      <input type="time" id="cas">
 
-  <label for="poznamka">Poznámka</label>
-  <textarea id="poznamka" placeholder="Ako sa cítim, okolnosti merania..."></textarea>
+      <label for="horny">Horný tlak</label>
+      <input type="number" id="horny" placeholder="napr. 125">
 
-  <button type="button" id="ulozTlacidlo" onclick="uloz()">Uložiť meranie</button>
-</section>utton>
-</section>
+      <label for="dolny">Dolný tlak</label>
+      <input type="number" id="dolny" placeholder="napr. 80">
 
-<section id="vysledky">
-  <h2>História meraní</h2>
-</section>
+      <label for="pulz">Pulz</label>
+      <input type="number" id="pulz" placeholder="napr. 72">
 
-<section class="graf">
-  <h2>Graf krvného tlaku</h2>
-  <canvas id="grafTlaku"></canvas>
-</section>
+      <label for="poznamka">Poznámka</label>
+      <textarea id="poznamka" placeholder="Poznámka k meraniu"></textarea>
 
-<button type="button" onclick="exportExcel()">Exportovať merania do Excelu</button>
+      <button onclick="uloz()">Uložiť meranie</button>
+    </section>
+
+    <section class="karta">
+      <h2>História meraní</h2>
+      <div id="historia"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
