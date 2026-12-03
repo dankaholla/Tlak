@@ -1,4 +1,5 @@
-const CACHE_NAME = "moj-tlak-v1";
+
+const CACHE_NAME = "moj-tlak-v2";
 
 const FILES_TO_CACHE = [
   "./",
