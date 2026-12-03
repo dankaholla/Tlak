@@ -1,0 +1,11 @@
+{
+  "name": "Môj tlak",
+  "short_name": "Môj tlak",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8e9ed",
+  "theme_color": "#c77f94",
+  "lang": "sk"
+}
