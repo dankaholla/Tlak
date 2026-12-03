@@ -99,6 +99,7 @@ function zobrazHistoriu() {
   }
 
   historia.innerHTML = [...merania].reverse().map((m, i) => {
+    const index = merania.length - 1 - i;
 
     return `
       <div style="background:#fff7f9;padding:15px;margin-bottom:12px;border-radius:12px;">
