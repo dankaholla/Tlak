@@ -1,6 +1,24 @@
 
+function noveID() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2);
+}
+
 let merania = JSON.parse(localStorage.getItem("mojTlak")) || [];
 let upravujem = null;
+
+// Doplnenie ID starším meraniam bez vymazania údajov
+let trebaUlozit = false;
+
+merania.forEach(m => {
+  if (!m.id) {
+    m.id = noveID();
+    trebaUlozit = true;
+  }
+});
+
+if (trebaUlozit) {
+  localStorage.setItem("mojTlak", JSON.stringify(merania));
+}
 
 function nastavDatumCas() {
   const teraz = new Date();
@@ -35,12 +53,27 @@ function uloz() {
     return;
   }
 
-  const zaznam = { datum, cas, horny, dolny, pulz, poznamka };
+  const zaznam = {
+    id: upravujem || noveID(),
+    datum,
+    cas,
+    horny,
+    dolny,
+    pulz,
+    poznamka
+  };
 
   if (upravujem === null) {
     merania.push(zaznam);
   } else {
-    merania[upravujem] = zaznam;
+    const index = merania.findIndex(m => m.id === upravujem);
+
+    if (index === -1) {
+      alert("Meranie sa nenašlo. Skús obnoviť aplikáciu.");
+      return;
+    }
+
+    merania[index] = zaznam;
     upravujem = null;
   }
 
@@ -98,33 +131,34 @@ function zobrazHistoriu() {
     return;
   }
 
-  historia.innerHTML = [...merania].reverse().map((m, i) => {
-    const index = merania.length - 1 - i;
-
-    return `
-      <div style="background:#fff7f9;padding:15px;margin-bottom:12px;border-radius:12px;">
-        <strong>${bezpecnyText(m.datum)} | ${bezpecnyText(m.cas)}</strong>
-        <p>SYS: ${bezpecnyText(m.horny)} mmHg</p>
-        <p>DIA: ${bezpecnyText(m.dolny)} mmHg</p>
-        <p>Pulz: ${bezpecnyText(m.pulz)}/min</p>
-        <p>Poznámka: ${bezpecnyText(m.poznamka || "—")}</p>
-        <button type="button" data-uprav="${index}">Upraviť</button>
-        <button type="button" data-vymaz="${index}">Vymazať</button>
-      </div>
-    `;
-  }).join("");
+  historia.innerHTML = [...merania].reverse().map(m => `
+    <div style="background:#fff7f9;padding:15px;margin-bottom:12px;border-radius:12px;">
+      <strong>${bezpecnyText(m.datum)} | ${bezpecnyText(m.cas)}</strong>
+      <p>SYS: ${bezpecnyText(m.horny)} mmHg</p>
+      <p>DIA: ${bezpecnyText(m.dolny)} mmHg</p>
+      <p>Pulz: ${bezpecnyText(m.pulz)}/min</p>
+      <p>Poznámka: ${bezpecnyText(m.poznamka || "—")}</p>
+      <button type="button" data-uprav="${bezpecnyText(m.id)}">Upraviť</button>
+      <button type="button" data-vymaz="${bezpecnyText(m.id)}">Vymazať</button>
+    </div>
+  `).join("");
 
   historia.querySelectorAll("[data-uprav]").forEach(t => {
-    t.addEventListener("click", () => upravZaznam(Number(t.dataset.uprav)));
+    t.addEventListener("click", () => upravZaznam(t.dataset.uprav));
   });
 
   historia.querySelectorAll("[data-vymaz]").forEach(t => {
-    t.addEventListener("click", () => vymazZaznam(Number(t.dataset.vymaz)));
+    t.addEventListener("click", () => vymazZaznam(t.dataset.vymaz));
   });
 }
 
-function upravZaznam(index) {
-  const m = merania[index];
+function upravZaznam(id) {
+  const m = merania.find(z => z.id === id);
+
+  if (!m) {
+    alert("Meranie sa nenašlo.");
+    return;
+  }
 
   document.getElementById("datum").value = m.datum;
   document.getElementById("cas").value = m.cas;
@@ -133,16 +167,29 @@ function upravZaznam(index) {
   document.getElementById("pulz").value = m.pulz;
   document.getElementById("poznamka").value = m.poznamka || "";
 
-  upravujem = index;
+  upravujem = id;
   document.querySelector(".karta button").textContent = "Uložiť zmeny";
 
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function vymazZaznam(index) {
+function vymazZaznam(id) {
+  const m = merania.find(z => z.id === id);
+
+  if (!m) {
+    alert("Meranie sa nenašlo.");
+    return;
+  }
+
   if (!confirm("Naozaj chceš vymazať toto meranie?")) return;
 
-  merania.splice(index, 1);
+  merania = merania.filter(z => z.id !== id);
+
+  if (upravujem === id) {
+    upravujem = null;
+    document.querySelector(".karta button").textContent = "Uložiť meranie";
+  }
+
   localStorage.setItem("mojTlak", JSON.stringify(merania));
 
   zobrazHistoriu();
